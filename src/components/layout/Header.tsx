@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteContent } from "@/data/content";
@@ -37,17 +37,6 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
-
-  // Animated cursor states for the navbar
-  const navContainerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const [cursorStyle, setCursorStyle] = useState({
-    left: 0,
-    width: 0,
-    opacity: 0,
-  });
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
-  const [isHeaderHovered, setIsHeaderHovered] = useState(false);
 
   // Close menus on route change without cascading effect render
   if (prevPathname !== pathname) {
@@ -109,32 +98,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", updateHeaderState);
   }, [pathname]);
 
-  // Track cursor position inside header for subtle radial spotlight & cursor follower
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!headerRef.current) return;
-    const rect = headerRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  // Move sliding pill to hovered link
-  const handleLinkHover = (e: React.MouseEvent<HTMLElement>) => {
-    if (!navContainerRef.current) return;
-    const parentRect = navContainerRef.current.getBoundingClientRect();
-    const linkRect = e.currentTarget.getBoundingClientRect();
-    setCursorStyle({
-      left: linkRect.left - parentRect.left,
-      width: linkRect.width,
-      opacity: 1,
-    });
-  };
-
-  const handleLinkLeave = () => {
-    setCursorStyle((prev) => ({ ...prev, opacity: 0 }));
-  };
-
   const isHeroAtTop = pathname === "/" && !isScrolled;
 
   // Text color based on section theme
@@ -147,41 +110,21 @@ export default function Header() {
   return (
     <>
       <header
-        ref={headerRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHeaderHovered(true)}
-        onMouseLeave={() => {
-          setIsHeaderHovered(false);
-          handleLinkLeave();
-        }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           isVisible ? "translate-y-0" : "-translate-y-full"
         } ${
           isScrolled
             ? isDarkSection
-              ? "bg-[#06163F]/85 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20"
-              : "bg-white/85 backdrop-blur-xl border-b border-slate-200/70 shadow-sm"
+              ? "bg-[#06163F]/90 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20"
+              : "bg-white/90 backdrop-blur-xl border-b border-slate-200/70 shadow-sm"
             : "bg-transparent"
         }`}
       >
-        {/* Animated Radial Cursor Glow Effect that follows cursor across the navbar */}
-        <div
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300 overflow-hidden"
-          style={{
-            opacity: isHeaderHovered ? 1 : 0,
-            background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, ${
-              isDarkSection
-                ? "rgba(18, 164, 219, 0.16)"
-                : "rgba(18, 164, 219, 0.12)"
-            }, transparent 80%)`,
-          }}
-        />
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative z-10">
           {/* Left: Brand Logo & Arch Crest */}
           <Link href="/" className="flex items-center gap-3 group relative shrink-0">
             <div
-              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:rotate-1 ${
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
                 isHeroAtTop || (!isDarkSection && isScrolled)
                   ? "border-[#0B2A7A]/30 bg-white/70 shadow-sm group-hover:border-[#12A4DB]"
                   : "border-white/30 bg-white/10 shadow-sm group-hover:border-cyan-400 group-hover:bg-white/20"
@@ -220,36 +163,18 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Center: Desktop Navigation Links with Animated Cursor Pill Effect */}
-          <div
-            ref={navContainerRef}
-            className="hidden lg:flex items-center relative rounded-full p-1 border transition-colors duration-300 bg-white/10 backdrop-blur-md border-white/15 shadow-sm"
+          {/* Center: Desktop Navigation Links */}
+          <nav
+            className="hidden lg:flex items-center gap-1 rounded-full px-3 py-1.5 border transition-colors duration-300 backdrop-blur-md shadow-sm"
             style={{
               backgroundColor: isDarkSection
-                ? "rgba(255, 255, 255, 0.04)"
-                : "rgba(255, 255, 255, 0.65)",
+                ? "rgba(255, 255, 255, 0.05)"
+                : "rgba(255, 255, 255, 0.7)",
               borderColor: isDarkSection
                 ? "rgba(255, 255, 255, 0.12)"
                 : "rgba(11, 42, 122, 0.1)",
             }}
           >
-            {/* The Animated Hover Sliding Pill (Cursor Effect) */}
-            <span
-              className="pointer-events-none absolute top-1 bottom-1 rounded-full transition-all duration-300 ease-out z-0 shadow-sm"
-              style={{
-                transform: `translateX(${cursorStyle.left}px)`,
-                width: `${cursorStyle.width}px`,
-                opacity: cursorStyle.opacity,
-                backgroundColor: isDarkSection
-                  ? "rgba(18, 164, 219, 0.22)"
-                  : "rgba(11, 42, 122, 0.08)",
-                border: isDarkSection
-                  ? "1px solid rgba(18, 164, 219, 0.4)"
-                  : "1px solid rgba(11, 42, 122, 0.15)",
-                backdropFilter: "blur(4px)",
-              }}
-            />
-
             {navItems.map((item) => {
               const isActive = pathname === item.href;
 
@@ -263,11 +188,10 @@ export default function Header() {
                   >
                     <Link
                       href={item.href}
-                      onMouseEnter={handleLinkHover}
-                      className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors flex items-center gap-1 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all flex items-center gap-1 ${
                         isActive
-                          ? "text-[#12A4DB] font-semibold"
-                          : `${textColor} hover:text-[#12A4DB]`
+                          ? "bg-[#12A4DB]/15 text-[#12A4DB] font-semibold"
+                          : `${textColor} hover:text-[#12A4DB] hover:bg-black/[0.04] dark:hover:bg-white/[0.08]`
                       }`}
                     >
                       <span>{item.name}</span>
@@ -320,18 +244,17 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onMouseEnter={handleLinkHover}
-                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
                     isActive
-                      ? "text-[#12A4DB] font-semibold"
-                      : `${textColor} hover:text-[#12A4DB]`
+                      ? "bg-[#12A4DB]/15 text-[#12A4DB] font-semibold"
+                      : `${textColor} hover:text-[#12A4DB] hover:bg-black/[0.04] dark:hover:bg-white/[0.08]`
                   }`}
                 >
                   {item.name}
                 </Link>
               );
             })}
-          </div>
+          </nav>
 
           {/* Right: Phone Contact & Primary CTA Button */}
           <div className="flex items-center gap-3 sm:gap-5">
@@ -343,7 +266,7 @@ export default function Header() {
               <span>{siteContent.contact.primaryPhone}</span>
             </a>
 
-            {/* Magnetic Pill CTA Button with Interactive Hover Effect */}
+            {/* Pill CTA Button */}
             <a
               href="#footer-booking"
               className="relative group overflow-hidden rounded-full py-2.5 px-5 bg-gradient-to-r from-cyan-400 via-cyan-300 to-[#12A4DB] text-slate-950 font-semibold text-xs tracking-wider uppercase shadow-[0_4px_18px_rgba(18,164,219,0.3)] hover:shadow-[0_6px_25px_rgba(18,164,219,0.5)] transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-1.5"
