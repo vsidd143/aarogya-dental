@@ -27,7 +27,7 @@ export default function DoctorsPage() {
               className="bg-white rounded-3xl overflow-hidden border border-[#0B2A7A]/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group"
             >
               <div>
-                {/* Doctor Portrait - Natural 4/5 Aspect Ratio so heads are never awkwardly cropped */}
+                {/* Doctor Portrait - Clean unobstructed view without any badges covering the face */}
                 <div className="relative w-full aspect-[4/5] bg-slate-900 overflow-hidden">
                   <Placeholder
                     name={doc.image}
@@ -35,21 +35,14 @@ export default function DoctorsPage() {
                     className="w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
                   
-                  {/* Smooth gradient at bottom of photo to ensure high-contrast text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06163F] via-[#06163F]/35 to-transparent pointer-events-none" />
+                  {/* Subtle gradient at bottom of photo for title contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06163F] via-[#06163F]/25 to-transparent pointer-events-none" />
 
-                  {/* Doctor Info & Experience Badge - Positioned at bottom over dark overlay (never covers the face) */}
+                  {/* Doctor Name & Faculty Tag at bottom */}
                   <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="text-[10px] font-mono tracking-widest uppercase text-cyan-300 font-semibold px-2 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-400/30">
-                        Faculty 0{idx + 1}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#06163F]/85 backdrop-blur-md border border-cyan-400/40 text-cyan-300 text-[10px] font-mono tracking-wider shadow-sm">
-                        <Award className="w-3 h-3 text-cyan-400 shrink-0" />
-                        <span>{doc.experience}</span>
-                      </span>
-                    </div>
-
+                    <span className="text-[10px] font-mono tracking-widest uppercase text-cyan-300 font-semibold px-2 py-0.5 rounded-full bg-cyan-950/70 border border-cyan-400/30 inline-block mb-1.5">
+                      Faculty 0{idx + 1}
+                    </span>
                     <h3 className="font-serif text-2xl font-semibold leading-tight drop-shadow-sm">
                       {doc.name}
                     </h3>
@@ -58,9 +51,16 @@ export default function DoctorsPage() {
 
                 {/* Details Section */}
                 <div className="p-6 space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#0B2A7A] font-medium bg-[#0B2A7A]/5 p-2 rounded-lg">
-                    <GraduationCap className="w-4 h-4 text-[#12A4DB] shrink-0" />
-                    <span>{doc.degree}</span>
+                  {/* Qualifications & Clinical Experience relocated cleanly here (never overlays photo) */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0B2A7A]/5 border border-[#0B2A7A]/10">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#0B2A7A] font-medium">
+                      <GraduationCap className="w-4 h-4 text-[#12A4DB] shrink-0" />
+                      <span>{doc.degree}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-[#0B2A7A] font-semibold bg-white px-2 py-1 rounded-lg border border-[#0B2A7A]/10 shadow-xs">
+                      <Award className="w-3.5 h-3.5 text-[#12A4DB] shrink-0" />
+                      <span>{doc.experience}</span>
+                    </div>
                   </div>
 
                   <div>
