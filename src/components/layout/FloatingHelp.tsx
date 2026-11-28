@@ -53,14 +53,6 @@ export default function FloatingHelp() {
     <>
       {/* Floating Action Trigger Button */}
       <div className="fixed bottom-5 sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-3">
-        {/* Helper tooltip pill when closed */}
-        {!isOpen && (
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06163F]/95 backdrop-blur-md border border-cyan-400/40 text-white text-xs font-medium shadow-xl pointer-events-none animate-pulse">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping inline-block" />
-            <span className="text-cyan-300 font-semibold">Need Guidance?</span>
-          </div>
-        )}
-
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Aarogya Patient Help & Guidance Desk"
