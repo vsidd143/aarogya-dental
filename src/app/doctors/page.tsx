@@ -2,7 +2,7 @@ import React from "react";
 import InnerPageHero from "@/components/layout/InnerPageHero";
 import Placeholder from "@/components/ui/Placeholder";
 import { siteContent } from "@/data/content";
-import { GraduationCap, Calendar } from "lucide-react";
+import { GraduationCap, Calendar, Award } from "lucide-react";
 
 export const metadata = {
   title: "Our Doctors | Aarogya Dental Clinic",
@@ -19,7 +19,7 @@ export default function DoctorsPage() {
         breadcrumb="Our Doctors"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {siteContent.team.doctors.map((doc, idx) => (
             <div
@@ -27,28 +27,36 @@ export default function DoctorsPage() {
               className="bg-white rounded-3xl overflow-hidden border border-[#0B2A7A]/10 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group"
             >
               <div>
-                {/* Doctor Portrait */}
-                <div className="relative w-full h-80 bg-slate-900 overflow-hidden">
+                {/* Doctor Portrait - Natural 4/5 Aspect Ratio so heads are never awkwardly cropped */}
+                <div className="relative w-full aspect-[4/5] bg-slate-900 overflow-hidden">
                   <Placeholder
                     name={doc.image}
                     ratio="4/5"
                     className="w-full h-full group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06163F]/90 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-[#06163F]/80 backdrop-blur-md border border-cyan-400/30 text-cyan-300 text-[10px] font-mono tracking-wider">
-                    {doc.experience}
-                  </div>
+                  
+                  {/* Smooth gradient at bottom of photo to ensure high-contrast text readability */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06163F] via-[#06163F]/35 to-transparent pointer-events-none" />
+
+                  {/* Doctor Info & Experience Badge - Positioned at bottom over dark overlay (never covers the face) */}
                   <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="text-[11px] font-mono tracking-widest uppercase text-cyan-300 block mb-1">
-                      Faculty 0{idx + 1}
-                    </span>
-                    <h3 className="font-serif text-2xl font-semibold leading-tight">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="text-[10px] font-mono tracking-widest uppercase text-cyan-300 font-semibold px-2 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-400/30">
+                        Faculty 0{idx + 1}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#06163F]/85 backdrop-blur-md border border-cyan-400/40 text-cyan-300 text-[10px] font-mono tracking-wider shadow-sm">
+                        <Award className="w-3 h-3 text-cyan-400 shrink-0" />
+                        <span>{doc.experience}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-2xl font-semibold leading-tight drop-shadow-sm">
                       {doc.name}
                     </h3>
                   </div>
                 </div>
 
-                {/* Details */}
+                {/* Details Section */}
                 <div className="p-6 space-y-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-[#0B2A7A] font-medium bg-[#0B2A7A]/5 p-2 rounded-lg">
                     <GraduationCap className="w-4 h-4 text-[#12A4DB] shrink-0" />
@@ -85,7 +93,7 @@ export default function DoctorsPage() {
         </div>
 
         {/* Clinical Standards Callout */}
-        <div className="mt-20 p-8 sm:p-12 rounded-3xl bg-[#06163F] text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
+        <div className="mt-16 sm:mt-20 p-8 sm:p-12 rounded-3xl bg-[#06163F] text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
           <div className="max-w-xl space-y-2">
             <h3 className="font-serif text-2xl sm:text-3xl font-medium">
               Multidisciplinary Case Conferences
