@@ -104,42 +104,38 @@ export default function Header() {
   const textColor = isHeroAtTop
     ? "text-[#0B2A7A]"
     : isDarkSection
-    ? "text-white"
-    : "text-[#0B2A7A]";
+      ? "text-white"
+      : "text-[#0B2A7A]";
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        } ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${isVisible ? "translate-y-0" : "-translate-y-full"
+          } ${isScrolled
             ? isDarkSection
               ? "bg-[#06163F]/90 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20"
               : "bg-white/90 backdrop-blur-xl border-b border-slate-200/70 shadow-sm"
             : "bg-transparent"
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative z-10">
           {/* Left: Brand Logo & Arch Crest */}
           <Link href="/" className="flex items-center gap-3 group relative shrink-0">
             <div
-              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
-                isHeroAtTop || (!isDarkSection && isScrolled)
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${isHeroAtTop || (!isDarkSection && isScrolled)
                   ? "border-[#0B2A7A]/30 bg-white/70 shadow-sm group-hover:border-[#12A4DB]"
                   : "border-white/30 bg-white/10 shadow-sm group-hover:border-cyan-400 group-hover:bg-white/20"
-              }`}
+                }`}
             >
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
-                className={`w-5 h-5 transition-colors ${
-                  isHeroAtTop || (!isDarkSection && isScrolled)
+                className={`w-5 h-5 transition-colors ${isHeroAtTop || (!isDarkSection && isScrolled)
                     ? "text-[#0B2A7A] group-hover:text-[#12A4DB]"
                     : "text-white group-hover:text-cyan-300"
-                }`}
+                  }`}
               >
                 <path
                   d="M5 19C5 11 8 6 12 6C16 6 19 11 19 19"
@@ -188,17 +184,15 @@ export default function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all flex items-center gap-1 ${
-                        isActive
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all flex items-center gap-1 ${isActive
                           ? "bg-[#12A4DB]/15 text-[#12A4DB] font-semibold"
                           : `${textColor} hover:text-[#12A4DB] hover:bg-black/[0.04] dark:hover:bg-white/[0.08]`
-                      }`}
+                        }`}
                     >
                       <span>{item.name}</span>
                       <ChevronDown
-                        className={`w-3 h-3 transition-transform duration-200 ${
-                          servicesDropdownOpen ? "rotate-180" : ""
-                        }`}
+                        className={`w-3 h-3 transition-transform duration-200 ${servicesDropdownOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </Link>
 
@@ -244,11 +238,10 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${
-                    isActive
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all ${isActive
                       ? "bg-[#12A4DB]/15 text-[#12A4DB] font-semibold"
                       : `${textColor} hover:text-[#12A4DB] hover:bg-black/[0.04] dark:hover:bg-white/[0.08]`
-                  }`}
+                    }`}
                 >
                   {item.name}
                 </Link>
@@ -271,7 +264,7 @@ export default function Header() {
               href="#footer-booking"
               className="relative group overflow-hidden rounded-full py-2.5 px-5 bg-gradient-to-r from-cyan-400 via-cyan-300 to-[#12A4DB] text-slate-950 font-semibold text-xs tracking-wider uppercase shadow-[0_4px_18px_rgba(18,164,219,0.3)] hover:shadow-[0_6px_25px_rgba(18,164,219,0.5)] transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-1.5"
             >
-              <span>Book A Call</span>
+              <span>Call</span>
               <span className="text-sm font-light text-slate-800 group-hover:translate-x-0.5 group-hover:rotate-90 transition-transform duration-300">
                 +
               </span>
@@ -280,9 +273,8 @@ export default function Header() {
             {/* Mobile Menu Trigger (Visible on < lg) */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className={`lg:hidden p-2 rounded-xl transition-colors ${
-                isDarkSection ? "text-white hover:bg-white/10" : "text-[#0B2A7A] hover:bg-black/5"
-              }`}
+              className={`lg:hidden p-2 rounded-xl transition-colors ${isDarkSection ? "text-white hover:bg-white/10" : "text-[#0B2A7A] hover:bg-black/5"
+                }`}
               aria-label="Open Navigation Menu"
             >
               <Menu className="w-5 h-5" />
