@@ -5,6 +5,7 @@ import ScrollProgress from "@/components/layout/ScrollProgress";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingHelp from "@/components/layout/FloatingHelp";
+import CustomCursor from "@/components/layout/CustomCursor";
 import { siteContent } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-[#F4F8FF] text-[#06163F] font-sans antialiased selection:bg-cyan-400/30 selection:text-navy">
         <SmoothScroll>
+          <CustomCursor />
           <ScrollProgress />
           <Header />
           <main className="min-h-screen">{children}</main>
